@@ -1,0 +1,93 @@
+.restored-home .hero { position: relative; overflow: hidden; }
+.restored-home .hero-video,
+.restored-home .hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.restored-home .hero-video { object-fit: cover; }
+.restored-home .hero-copy { position: relative; z-index: 1; }
+.restored-home .hero-copy .eyebrow { display: block; }
+.restored-home .hero-copy h1 { line-height: 1; }
+.restored-home .hero-copy > p { font-size: 1.125rem; line-height: 1.6; }
+.restored-home .home-planner { z-index: 2; background: #fff; }
+.home-planner .search-grid { display: grid; align-items: stretch; }
+.home-planner .search-grid label { display: block; font-size: var(--text-label); }
+.home-planner .search-btn { align-self: center; border: 0; background: var(--orange); padding: 0 20px; }
+.home-planner :is(input, select) {
+  display: block;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  min-height: 27px;
+  font: inherit;
+  color: inherit;
+}
+.restored-home .trust-row { margin: 0 auto var(--section-space); color: var(--clay); }
+.restored-home :is(.content-section, .story-band, .closing-cta) h2 {
+  font-family: inherit;
+  font-size: var(--text-section);
+  font-weight: 400;
+  color: var(--clay);
+}
+.restored-home .story-band {
+  width: min(1160px, calc(100% - 48px));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(14px, 2vw, 26px);
+  background: white;
+  border: 1px solid #ffd7b5;
+  border-radius: 26px;
+}
+.restored-home .story-band > div { padding: clamp(6px, 1.4vw, 18px); }
+.restored-home .story-band p { color: var(--clay-muted); font-size: 1rem; }
+.restored-home .story-band > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+html[lang="hi"] .restored-home .story-band {
+  font-family: 'Noto Serif Devanagari', 'Nirmala UI', Mangal, serif;
+}
+html[lang="hi"] .restored-home .story-band :is(h2, .eyebrow) { letter-spacing: normal; }
+html[lang="hi"] .restored-home .story-band h2 { line-height: 1.25; }
+.restored-home .home-checklist { margin-block: var(--section-space); color: var(--clay); }
+.restored-home .home-checklist ul { padding-inline-start: 20px; line-height: 1.7; color: var(--clay-muted); }
+.restored-home .faq-home .faq-list { width: 100%; background: white; margin: 24px 0 16px; }
+.restored-home .faq-home summary { color: var(--clay); padding-inline: 16px; }
+.restored-home .closing-cta {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto var(--section-space);
+  color: #401800;
+  background: radial-gradient(circle, #ed650d 42%, transparent 42.3%), var(--orange);
+  border-radius: 26px;
+}
+.restored-home .closing-cta .eyebrow { color: #401800; }
+.restored-home .closing-cta .button { background: #572007; color: white; }
+.restored-home .shrine-showcase { padding-bottom: 64px; }
+.restored-home .shrine-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.restored-home .shrine-tile-copy a { display: inline; width: auto; height: auto; margin: auto 0 0; border: 0; text-decoration: underline; }
+.restored-home .shrine-photo { width: 100%; }
+.restored-home .planning-steps li::before { content: none; }
+.restored-home .planning-steps h3 { margin-top: 0; }
+.restored-home #how-to-plan { padding-top: 24px; }
+.restored-home .route-slide { scroll-margin-top: 24px; }
+.reference-footer .footer-wordmark { user-select: none; }
+
+@media (max-width: 900px) {
+  .restored-home .shrine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .restored-home .story-band { grid-template-columns: minmax(0, 1fr); }
+  .restored-home .story-band > div { padding: 4px; }
+}
+
+@media (max-width: 480px) {
+  .restored-home .shrine-grid,
+  .restored-home .home-planner .search-grid { grid-template-columns: 1fr; }
+}
