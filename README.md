@@ -1,153 +1,47 @@
-# Kedarfly website
+# KedarFly
 
-Kedarfly is a responsive, route-based React website concept for a Char Dham pilgrimage travel business. It combines sample journeys, shrine guides, practical preparation content, company pages, inquiry UX and launch-ready SEO foundations.
+This site has 17 pages. Start with the table below, edit the named file, then refresh your preview. You can change text, prices, photos and colors with a basic text editor.
 
-> Important: package details, contact information, policies and business claims are intentionally marked as sample or placeholder content. Replace and verify them before accepting inquiries, bookings or payments.
+## Run locally
 
-## Quick start
-
-Requirements: Node.js 20+ and npm.
-
-```bash
+```sh
 npm install
 npm run dev
 ```
 
-Production check:
+Open [the local preview](http://127.0.0.1:4173/). Leave the terminal running. Saving changes under `src/` or `public/` rebuilds the site. Refresh the browser to see them. Press Ctrl+C in the terminal to stop it.
 
-```bash
-npm run build
-npm run preview
-```
+## Where to make changes
 
-Vite writes the production bundle to `dist/`. The host must serve `index.html` as the fallback for all client-side routes.
-
-See [CONTEXT.md](CONTEXT.md) for the website specification, route inventory, audit findings, and end-to-end scenarios.
-
-```bash
-npx playwright install chromium
-npm run test:e2e
-```
-
-The suite runs desktop and mobile Chromium projects. Set `KEDARFLY_BROWSER_CHANNEL=msedge` to use an installed Edge browser, or `KEDARFLY_BASE_URL` to test a running instance.
-
-## Stack
-
-- Vite for development and production builds
-- React for component rendering
-- React Router for crawlable, shareable page paths
-- Lucide React for accessible SVG icons
-- Plain CSS with shared tokens and responsive breakpoints
-- JSON-LD, Open Graph, Twitter, sitemap, robots and manifest metadata
-
-## Project map
-
-```text
-src/
-  App.jsx                 Route table
-  main.jsx                Browser entry point
-  data.js                 Shared destination, package and FAQ content
-  styles.css              Tokens, components, pages and responsive rules
-  components/
-    Layout.jsx            Header, navigation, footer and shared shell
-    SEO.jsx               Per-route title, description, canonical and schema
-    UI.jsx                Reusable cards, grids, hero, FAQ and checklist
-  pages/
-    Home.jsx              Marketing homepage
-    Packages.jsx          Package index and data-driven detail template
-    Destinations.jsx      Destination index and shrine detail template
-    BusinessPages.jsx     Guide, About, Contact, FAQ, safety and policies
-public/
-  images/video            Existing visual assets
-  robots.txt              Crawler instructions
-  sitemap.xml             Main crawlable route list
-  site.webmanifest        Installable-site metadata
-```
-
-## Routes
-
-| Route | Purpose |
+| To change | Open |
 | --- | --- |
-| `/` | Homepage and primary conversion journey |
-| `/packages` | Sample journey comparison |
-| `/packages/:slug` | Reusable itinerary detail page |
-| `/destinations` | Four Dham overview |
-| `/destinations/:slug` | Reusable shrine guide |
-| `/guide` | Answer-first planning guide and official resources |
-| `/about` | Company positioning and values |
-| `/contact` | Accessible demo inquiry form |
-| `/faq` | Visible FAQ content |
-| `/travel-safely` | Health, safety and responsible-travel guidance |
-| `/privacy`, `/terms`, `/cancellation-policy`, `/disclaimer` | Launch placeholders |
+| Homepage headline, photo, or buttons | [Homepage hero](src/pages/home/sections/hero.html) |
+| Homepage featured packages | [Featured packages](src/pages/home/sections/featured-packages.html) |
+| Package prices, contact numbers, and email | [Site settings](src/settings.json) |
+| A package itinerary | Open the package's folder in [pages](src/pages/) and look for its itinerary section |
+| A blog article | Open its folder under [blog](src/pages/blog/), then open `sections/` |
+| Main navigation or footer | [Header](src/shared/header.html) or [footer](src/shared/footer.html) |
+| Links in the All Pages menu | [Menu links](src/global/menu-links.js) |
+| Brand colors | [Theme](src/global/theme.css) |
+| Site-wide menu and header styling | [Site styles](src/global/site.css) |
+| Styling or behavior on one page | `style.css` or `script.js` beside that page's template |
+| Replace or add a photo | Put it in [public/images](public/images/) and use `/images/your-photo.jpg` in the section |
 
-Unknown routes currently redirect to the homepage. For a production site, consider adding a dedicated 404 page.
+### Example: edit the homepage headline
 
-## Editing content
+1. Open [the hero section](src/pages/home/sections/hero.html).
+2. Find the `<h1>` heading. Change the words between the opening and closing tags.
+3. Save the file and refresh the preview. For a new photo, change the image's `src` and update its `alt` description.
 
-### Add a destination
+Each page's `template.html` lists its sections in display order. An `<!-- include: ./sections/hero.html -->` comment tells the build which file to insert there. Edit the linked section to change its contents. The `{{settings.kedarnathPrice}}` placeholders use values from the settings file.
 
-Add one object to `destinations` in `src/data.js`. Keep `slug` URL-safe and place the referenced image in `public/`. The index and detail route update automatically.
+## Commands
 
-### Add a package
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Builds the site and keeps rebuilding as you edit |
+| `npm run build` | Generates the site in `dist/` for static hosting |
+| `npm run format` | Formats the source with Prettier |
+| `npm run format:check` | Checks formatting without editing files |
 
-Add one object to `packages` in `src/data.js`. The package grid and detail template are generated from that data. Avoid publishing prices or inclusions until supplier terms are verified.
-
-### Edit FAQs
-
-Update `faqs` in `src/data.js`. Visible FAQ content and FAQ components share this source. If the answers materially change, keep any `FAQPage` JSON-LD aligned with the visible copy.
-
-### Add a page
-
-1. Create the page component in `src/pages/`.
-2. Register its route in `src/App.jsx`.
-3. Add navigation only where it helps visitors.
-4. Include `SEO` with a unique title, description and canonical path.
-5. Add the canonical URL to `public/sitemap.xml`.
-
-## SEO, AEO and GEO
-
-- Every major route sets a unique title, description and canonical URL through `SEO.jsx`.
-- `index.html` contains stable fallback metadata for crawlers and social previews.
-- Content uses one clear H1, answer-first sections, descriptive headings, internal links and visible FAQs.
-- Structured data is intentionally conservative. Do not add fabricated reviews, ratings, prices, availability, credentials, addresses or phone numbers.
-- The placeholder origin `https://kedarfly.example` appears in metadata, schema, robots and sitemap. Replace it everywhere with the production domain.
-- Client-rendered metadata is adequate for this concept, but prerendering or SSR is recommended if organic search is business-critical.
-
-## Accessibility and responsive behavior
-
-- Skip link and semantic header/main/footer landmarks
-- Keyboard-operable navigation, disclosures and forms
-- Visible labels and accessible icon names
-- Minimum 16px body copy and touch-friendly buttons
-- Reduced-motion mode keeps the hero video paused and bypasses the animated intro and automatic route slider
-- Layout breakpoints at 900px and 600px
-
-Before launch, manually test keyboard navigation, zoom to 200%, screen-reader landmarks, contrast and widths at 320, 375, 768, 1024 and 1440 pixels.
-
-## Assets and performance
-
-Images and the hero video live in `public/`. Below-fold images lazy-load. The hero video has a poster for initial loading and reduced-motion users. For production, compress the MP4 and generate responsive AVIF/WebP variants with explicit dimensions. Google Fonts currently load through CSS; self-host them if privacy or maximum rendering performance is required.
-
-Keep license and credit records for third-party assets. `src/YatraRoute.jsx` renders the homepage route carousels, `src/reference.css` defines the shared visual system, and `src/locales/` provides the English and Hindi dictionaries.
-
-## Official information sources
-
-The guide links to:
-
-- Uttarakhand Tourism’s official Char Dham guide
-- Tourist Care Uttarakhand’s official registration portal
-
-Temple opening dates, registration, weather, road status, medical advice and emergency information are time-sensitive. Never hard-code them without an update process and a reviewed date.
-
-## Pre-launch checklist
-
-- Replace `kedarfly.example` in code, sitemap and robots
-- Replace demo email and phone number
-- Confirm legal company name, address, registrations and service area
-- Connect the inquiry form to an approved backend with validation, spam controls and consent handling
-- Replace sample package facts with contracted inclusions, exclusions and prices
-- Obtain legal review for privacy, terms, cancellation and disclaimer pages
-- Verify image/video rights and add required credits
-- Add analytics and cookie consent only if actually required
-- Configure SPA fallback on the production host
-- Run `npm run build` and complete accessibility, responsive and cross-browser QA
+Work in `src/` and `public/`. The build regenerates pages in `dist/`. For the project structure and behavior, see [CONTEXT.md](CONTEXT.md).

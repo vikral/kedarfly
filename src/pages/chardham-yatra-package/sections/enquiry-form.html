@@ -1,0 +1,167 @@
+<section id="enquire" class="bg-background py-20 md:py-28">
+  <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
+    <div>
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+          Begin your journey
+        </p>
+      </div>
+      <div>
+        <h2
+          class="mt-5 text-balance font-serif text-3xl leading-tight text-foreground md:text-5xl"
+        >
+          Reserve the
+          <!-- -->Char Dham Yatra
+        </h2>
+      </div>
+      <div>
+        <p class="mt-6 text-pretty leading-relaxed text-muted-foreground">
+          Share a few details and our pilgrimage coordinator will reach out with
+          a tailored plan, available dates and the best pricing for your group.
+        </p>
+      </div>
+    </div>
+    <div>
+      <form class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              class="mb-1.5 block font-num text-[11px] uppercase tracking-[0.15em] text-muted-foreground"
+              for="name"
+              >Name</label
+            ><input
+              id="name"
+              required=""
+              class="w-full rounded-lg border px-4 py-3 font-sans text-sm outline-none transition-colors focus:border-saffron border-border bg-card text-foreground placeholder:text-muted-foreground"
+              placeholder="Your full name"
+              name="name"
+            />
+          </div>
+          <div>
+            <label
+              class="mb-1.5 block font-num text-[11px] uppercase tracking-[0.15em] text-muted-foreground"
+              for="phone"
+              >Phone</label
+            ><input
+              id="phone"
+              required=""
+              class="w-full rounded-lg border px-4 py-3 font-sans text-sm outline-none transition-colors focus:border-saffron border-border bg-card text-foreground placeholder:text-muted-foreground"
+              placeholder="+91"
+              name="phone"
+            />
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              class="mb-1.5 block font-num text-[11px] uppercase tracking-[0.15em] text-muted-foreground"
+              for="email"
+              >Email</label
+            ><input
+              id="email"
+              type="email"
+              class="w-full rounded-lg border px-4 py-3 font-sans text-sm outline-none transition-colors focus:border-saffron border-border bg-card text-foreground placeholder:text-muted-foreground"
+              placeholder="you@email.com"
+              name="email"
+            />
+          </div>
+          <div>
+            <label
+              class="mb-1.5 block font-num text-[11px] uppercase tracking-[0.15em] text-muted-foreground"
+              for="date"
+              >Travel Date</label
+            ><input
+              id="date"
+              type="date"
+              class="w-full rounded-lg border px-4 py-3 font-sans text-sm outline-none transition-colors focus:border-saffron border-border bg-card text-foreground placeholder:text-muted-foreground"
+              name="date"
+            />
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              class="mb-1.5 block font-num text-[11px] uppercase tracking-[0.15em] text-muted-foreground"
+              for="travellers"
+              >Travellers</label
+            ><input
+              id="travellers"
+              type="number"
+              min="1"
+              class="w-full rounded-lg border px-4 py-3 font-sans text-sm outline-none transition-colors focus:border-saffron border-border bg-card text-foreground placeholder:text-muted-foreground"
+              name="travellers"
+              value="2"
+            />
+          </div>
+          <div>
+            <label
+              class="mb-1.5 block font-num text-[11px] uppercase tracking-[0.15em] text-muted-foreground"
+              for="package"
+              >Package</label
+            ><select
+              id="package"
+              name="package"
+              class="w-full rounded-lg border px-4 py-3 font-sans text-sm outline-none transition-colors focus:border-saffron border-border bg-card text-foreground placeholder:text-muted-foreground"
+            >
+              <option value="">Select a journey</option>
+              <option value="Kedarnath Yatra">Kedarnath Yatra</option>
+              <option value="Do Dham Yatra">Do Dham Yatra</option>
+              <option value="Char Dham Yatra" selected="">
+                Char Dham Yatra
+              </option>
+              <option value="Temple Tours">Temple Tours</option>
+              <option value="Helicopter Assistance">
+                Helicopter Assistance
+              </option>
+              <option value="Ritual Services">Ritual Services</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label
+            class="mb-1.5 block font-num text-[11px] uppercase tracking-[0.15em] text-muted-foreground"
+            for="message"
+            >Message</label
+          ><textarea
+            id="message"
+            name="message"
+            rows="3"
+            class="w-full rounded-lg border px-4 py-3 font-sans text-sm outline-none transition-colors focus:border-saffron border-border bg-card text-foreground placeholder:text-muted-foreground"
+            placeholder="Tell us about your pilgrimage plans..."
+          ></textarea>
+        </div>
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+          <button
+            type="submit"
+            data-cursor="Book"
+            class="inline-flex flex-1 items-center justify-center rounded-full bg-saffron px-6 py-3.5 font-num text-xs uppercase tracking-[0.15em] text-primary-foreground transition-all hover:brightness-110"
+          >
+            Request Callback</button
+          ><button
+            type="button"
+            data-cursor="WhatsApp"
+            class="inline-flex flex-1 items-center justify-center rounded-full border px-6 py-3.5 font-num text-xs uppercase tracking-[0.15em] transition-colors border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-message-circle mr-2 h-4 w-4"
+              aria-hidden="true"
+            >
+              <path
+                d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+              ></path></svg
+            >WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

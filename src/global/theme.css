@@ -1,0 +1,28 @@
+:root {
+  --lightningcss-light: initial;
+  --lightningcss-dark: ;
+  color-scheme: light;
+  --background: #f8f5f0;
+  --foreground: #181818;
+  --card: #fff;
+  --card-foreground: #181818;
+  --popover: #fff;
+  --popover-foreground: #181818;
+  --primary: #0d1b2a;
+  --primary-foreground: #f8f5f0;
+  --secondary: #4e342e;
+  --secondary-foreground: #f8f5f0;
+  --muted: #efe9e0;
+  --muted-foreground: #6b7280;
+  --accent: #d97706;
+  --accent-foreground: #f8f5f0;
+  --destructive: #b91c1c;
+  --border: #e3dccf;
+  --input: #e3dccf;
+  --ring: #d97706;
+  --himalaya: #0d1b2a;
+  --temple: #4e342e;
+  --saffron: #d97706;
+  --gold: #bfa15a;
+  --radius: 0.5rem;
+}

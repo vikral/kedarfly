@@ -1,0 +1,68 @@
+.all-pages-menu {
+  position: fixed;
+  left: 1rem;
+  bottom: 5rem;
+  z-index: 110;
+  color: #f8f5f0;
+  font:
+    500 0.875rem/1.4 system-ui,
+    sans-serif;
+}
+.all-pages-menu summary {
+  width: max-content;
+  cursor: pointer;
+  border: 1px solid #ea7317;
+  border-radius: 2rem;
+  padding: 0.65rem 1rem;
+  background: #0d1b2a;
+}
+.all-pages-menu nav {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: 60dvh;
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: #0d1b2a;
+  box-shadow: 0 0.5rem 2rem #0005;
+}
+.all-pages-menu h2 {
+  margin: 0 0 0.45rem;
+  font: inherit;
+  color: #ffa55e;
+}
+.all-pages-menu a {
+  display: block;
+  padding: 0.3rem 0.25rem;
+}
+.all-pages-menu a:hover,
+.all-pages-menu a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.site-header-scrolled {
+  background: #0d1b2a;
+}
+
+.site-logo {
+  display: block;
+  flex-shrink: 0;
+  width: clamp(8rem, 26vw, 10.5rem);
+}
+
+.site-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2063 / 549;
+  object-fit: contain;
+}
+
+main [hidden] {
+  display: none !important;
+}

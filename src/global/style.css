@@ -1,0 +1,7 @@
+/* Keep the imports in order to preserve the shared cascade. */
+@import "./vendor/fonts.css";
+@import "./vendor/tailwind.css";
+@import "./theme.css";
+@import "./effects.css";
+@import "./vendor/tailwind-properties.css";
+@import "./site.css";
